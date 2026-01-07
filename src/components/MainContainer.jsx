@@ -5,7 +5,9 @@ import { useSelector } from "react-redux";
 
 const MainContainer = () => {
   const movies = useSelector((store) => store.movies?.nowPlayingMovies);
-  const { title, overview, id } = movies?.[0] || {};
+  const randomNum = Math.floor(Math.random() * 19);
+  // console.log(randomNum);
+  const { title, overview, id } = movies[randomNum] || {};
 
   if (!movies) return null;
 
